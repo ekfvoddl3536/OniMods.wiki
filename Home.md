@@ -1,1 +1,1 @@
-# 슈퍼코믹의 Oxygen Not Included 위키
+* [Translation Guide](https://github.com/ekfvoddl3536/OniMods/wiki/Translation#step-1-load-mod)
