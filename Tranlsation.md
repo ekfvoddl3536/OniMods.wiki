@@ -4,7 +4,7 @@
   
 First of all, you must load the MOD you want to translate at least once.  
 Once the MOD is loaded, a txt file is created in the directory where the MOD DLL is located.  
-![IMG_01](https://drive.google.com/uc?export=view&id=1fPuk88hy9QYL_PxyClVidcvBcy5WRQlg)  
+![img_01](https://user-images.githubusercontent.com/42625666/159590318-364b4e46-2424-4cee-b2fe-a6016c3d1f2e.png)  
   
 The txt file contains the `UUID` and `Strings` used by MOD.  
 And the encoding of the txt file is `UTF-16LE`, as the name suggests.  
@@ -12,7 +12,7 @@ And the encoding of the txt file is `UTF-16LE`, as the name suggests.
 
 ### STEP 2. Create a translation MOD
 Let's look at UUID and Strings of `Advanced Generators+ V2.0` MOD as an example.  
-![IMG_02](https://drive.google.com/uc?export=view&id=1qlT1PyVC5sRcV-Bfucdp3cMxwXXEc_eH)  
+![img_02](https://user-images.githubusercontent.com/42625666/159590321-154a633c-338e-4cfd-9d6b-42b4ee94a55d.png)  
   
 `#` The line that starts with a letter is an annotation. It's not used in real games, so you can ignore it when translating text.  
 In the picture above, you can see the `UUID` value and four `Strings`.  
@@ -41,14 +41,14 @@ Follow the steps below to complete the translation MOD development:
 9. Finally, add `new MyFirstTranslateMod();` to the `OnLoad`
   
 `Advanced Generators+ V2.0` English translation MOD source code example:  
-![IMG_03](https://drive.google.com/uc?export=view&id=1yujifKJEnkOfP72rb0oXNMFrHUZGdSBI)
-  
+![img_03](https://user-images.githubusercontent.com/42625666/159590324-48cf9400-b1fa-4fb9-81e5-ca3d79e88e6a.png)  
+
 _[**NOTICE**] The compiled translation MOD DLL must be located in the same directory as `0SuperComicLib.ModONI.dll`_  
-![IMG_04](https://drive.google.com/uc?export=view&id=1Arbcz9rDlCH0X7pH_RJ15Wqxv_fgKqrO)
-  
+![img_04](https://user-images.githubusercontent.com/42625666/159590325-aa4717b3-40d5-4530-b478-e8dc78ca9e7b.png)  
+
 ### STEP 3. Apply & Testing
 Translated MOD must be loaded before MOD that use the original texts.  
-![IMG_05](https://drive.google.com/uc?export=view&id=1IcCUQTzsc3rEWXLFFpIShvnZ0-Amb3yq)  
+![img_05](https://user-images.githubusercontent.com/42625666/159590327-1a6393c7-6326-4555-9b0e-ace00b86f2a9.png)  
   
 If it is applied without any problems, the following translated text will be applied to the game:   
-![IMG_06](https://drive.google.com/uc?export=view&id=1GyqY0YFIrQy7vOkFeLeg-rs3CMfKUWd9)  
+![img_06](https://user-images.githubusercontent.com/42625666/159590328-b370b1c1-59ea-4b77-b711-26f4a1261207.png)
