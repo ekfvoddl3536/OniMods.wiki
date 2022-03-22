@@ -1,4 +1,4 @@
-# Mod Translation
+# Mod Translation Guide
 ### STEP 1. Load MOD  
 ***(If you have already loaded the MOD more than once, you can skip this step)***  
   
