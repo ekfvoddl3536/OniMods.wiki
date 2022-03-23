@@ -15,6 +15,19 @@ Let's look at UUID and Strings of `Advanced Generators+ V2.0` MOD as an example.
 ![img_02](https://user-images.githubusercontent.com/42625666/159590321-154a633c-338e-4cfd-9d6b-42b4ee94a55d.png)  
   
 `#` The line that starts with a letter is an annotation. It's not used in Game, so you can ignore it when translating text.  
+There are always two trailing new lines in one string output.  
+  
+If the output is as follows:  
+```
+# strings index: [0]
+안녕하세요.
+감사합니다.
+
+
+# strings index: [1]
+```  
+The c# string at `strings index 0` is: `"안녕하세요.\n감사합니다."`  
+  
 In the picture above, you can see the `UUID` value and four `Strings`.  
 
   
