@@ -36,7 +36,7 @@ Basically, it is almost the same as normal MOD development, but the required gam
 A very accurate informal modding guide is **[here](https://github.com/Cairath/Oxygen-Not-Included-Modding/wiki/Introduction#your-first-mod)**  
   
 The required game files and libraries are as follows:  
- * `0SuperComicLib.ModONI.dll`
+ * `0SuperComicLib.ModONI.dll` (download: [here](https://github.com/ekfvoddl3536/OniMods/releases/tag/NB-220324-STABLE))
  * `Assembly-CSharp.dll`
  * `0Harmony.dll`
   
