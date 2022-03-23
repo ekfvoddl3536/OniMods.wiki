@@ -51,4 +51,124 @@ Translated MOD must be loaded before MOD that use the original texts.
 ![img_05](https://user-images.githubusercontent.com/42625666/159590327-1a6393c7-6326-4555-9b0e-ace00b86f2a9.png)  
   
 If it is applied without any problems, the following translated text will be applied to the game:   
-![img_06](https://user-images.githubusercontent.com/42625666/159590328-b370b1c1-59ea-4b77-b711-26f4a1261207.png)
+![img_06](https://user-images.githubusercontent.com/42625666/159590328-b370b1c1-59ea-4b77-b711-26f4a1261207.png)  
+  
+# Support multiple Mods
+One Mod can support multiple Mod translations by just knowing the target Mod `UUID` value and the `Texts` to translate.  
+This also benefits multilingual support.  
+Learn more about multilingual support in the next chapter.  
+  
+```csharp
+using SuperComicLib.ModONI;
+using System;
+
+namespace AllInOne 
+{
+    public class ModLoading : KMod.UserMod2
+    {
+        public override void OnLoad(HarmonyLib.Harmony harmony)
+        {
+            new Translation_01();
+            new Translation_02();
+            // ... more ...
+        }
+    }
+
+    public class Translation_01 : ModLocalization
+    {
+        // It doesn't apply because the GUID value doesn't exist
+        public Translation_01() : base(Guid.Parse("5b14c90d-a27d-4296-9232-78fbff13e48e"))
+        {
+        }
+
+        public override Localization.Language MainLanguage => Localization.Language.Unspecified;
+
+        protected override void OnInitialize()
+        {
+            texts_ = new string[]
+            {
+                // ... translated texts ...
+            };
+        }
+    }
+
+    public class Translation_02 : ModLocalization
+    {
+        // It doesn't apply because the GUID value doesn't exist
+        public Translation_02() : base(Guid.Parse("b68d728a-b703-413f-8391-c4c3c3f52e2b"))
+        {
+        }
+
+        public override Localization.Language MainLanguage => Localization.Language.Unspecified;
+
+        protected override void OnInitialize()
+        {
+            texts_ = new string[]
+            {
+                // ... translated texts ...
+            };
+        }
+    }
+
+    // ..... more ....
+}
+```
+  
+# Multilingual support
+If you can read and write multiple languages, you can make one Mod support multilingual text.  
+**If there are multiple classes using the same `UUID`, it is recommended to load only one of them**.  
+  
+  
+```csharp
+public class LocaleJP : ModLocalization
+{
+    public LocaleJP() : base(Guid.Parse("5b14c90d-a27d-4296-9232-78fbff13e48e"))
+    {
+    }
+
+    public override Localization.Language MainLanguage => Localization.Language.Japanese;
+
+    protected override void OnInitialize()
+    {
+        texts_ = new string[]
+        {
+            "こんにちは",
+        };
+    }
+}
+
+// using same UUID (5b14c90d-a27d-4296-9232-78fbff13e48e)
+public class LocaleEN : LocaleJP 
+{
+    public override Localization.Language MainLanguage => Localization.Language.Unspecified;
+
+    protected override void OnInitialize()
+    {
+        texts_ = new string[]
+        {
+            "Hello",
+        };
+    }
+}
+```
+  
+  
+If you want to determine the translation text language according to the language type used in Game, refer to the following source code.  
+```csharp
+public class ModLoading : KMod.UserMod2
+{
+    public override void OnLoad(HarmonyLib.Harmony harmony)
+    {
+        string code = Localization.GetCurrentLanguageCode();
+                                                    
+        if (code == "en") { } // English
+        else if (code == "zh") { } // Chinese
+        else if (code == "ja") { } // Japanese
+        else if (code == "ko") { } // Korean
+        else if (code == "ru") { } // Russian
+        else if (code == "th") { } // Thai
+        else if (code == "ar") { } // Arabic
+        else if (code == "he") { } // Hebrew
+    }
+}
+```
