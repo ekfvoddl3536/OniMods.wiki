@@ -14,7 +14,7 @@ And the encoding of the txt file is `UTF-16LE`, as the name suggests.
 Let's look at UUID and Strings of `Advanced Generators+ V2.0` MOD as an example.  
 ![img_02](https://user-images.githubusercontent.com/42625666/159590321-154a633c-338e-4cfd-9d6b-42b4ee94a55d.png)  
   
-`#` The line that starts with a letter is an annotation. It's not used in real games, so you can ignore it when translating text.  
+`#` The line that starts with a letter is an annotation. It's not used in Game, so you can ignore it when translating text.  
 In the picture above, you can see the `UUID` value and four `Strings`.  
 
   
