@@ -14,22 +14,55 @@ And the encoding of the txt file is `UTF-16LE`, as the name suggests.
 Let's look at UUID and Strings of `Advanced Generators+ V2.0` MOD as an example.  
 ![img_02](https://user-images.githubusercontent.com/42625666/159590321-154a633c-338e-4cfd-9d6b-42b4ee94a55d.png)  
   
-`#` The line that starts with a letter is an annotation. It's not used in Game, so you can ignore it when translating text.  
-There are always two trailing new lines in one string output.  
+In the picture above, you can see the `UUID` value and four `Strings`.  
   
-If the output is as follows:  
-```
+`#` The line that starts with a letter is an annotation. It's not used in Game, so you can ignore it when translating text.  
+There are always two trailing new lines in one string output. 
+  
+If the text has one or more newlines, it looks like: 
+```txt
 # strings index: [0]
-안녕하세요.
-감사합니다.
+이 시설은 배관을 요구하지 않으며, 비료를 만듭니다.
+주기적으로 만들어진 비료를 비워야합니다.
 
 
 # strings index: [1]
-```  
-The c# string at `strings index 0` is: `"안녕하세요.\n감사합니다."`  
-  
-In the picture above, you can see the `UUID` value and four `Strings`.  
+세균에 덮인 복제체는 선택된 방향으로 지나갈 때 세면대를 사용합니다.
+모래가 있으면, 오염된 물을 깨끗한 물로 정수합니다. 정수된 물은 재사용합니다.
+전력을 공급하면 더 빨리 정수할 수 있고, 보다 효율적으로 사용할 수 있습니다.
 
+
+```  
+  
+To translate text containing newline characters, write code like this:  
+```csharp
+public class Example01 : ModLocalization
+{
+    // It doesn't apply because the GUID value doesn't exist
+    public Example01() : base(Guid.Parse("5b14c90d-a27d-4296-9232-78fbff13e48e"))
+    {
+    }
+
+    public override Localization.Language MainLanguage => Localization.Language.Unspecified;
+
+    protected override void OnInitialize()
+    {
+        string newLine = System.Environment.NewLine;
+        texts_ = new string[]
+        {
+            // strings index: [0]
+            "first line" + newLine +
+            "second line",
+
+            // strings index: [1]
+            "first line" + newLine +
+            "second line" + newLine +
+            "third line",
+        };
+    }
+}
+```
+  
   
 Now open Visual Studio and create a new C# Library project targeting `.NET Framework 4.7.1`.  
 Basically, it is almost the same as normal MOD development, but the required game files and libraries are different.  
