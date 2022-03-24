@@ -36,29 +36,20 @@ If the text has one or more newlines, it looks like:
   
 To translate text containing newline characters, write code like this:  
 ```csharp
-public class Example01 : ModLocalization
+protected override void OnInitialize()
 {
-    public Example01() : base(Guid.Parse("<some UUID>"))
+    string newLine = System.Environment.NewLine;
+    texts_ = new string[]
     {
-    }
+        // strings index: [0]
+        "first line" + newLine +
+        "second line",
 
-    public override Localization.Language MainLanguage => Localization.Language.Unspecified;
-
-    protected override void OnInitialize()
-    {
-        string newLine = System.Environment.NewLine;
-        texts_ = new string[]
-        {
-            // strings index: [0]
-            "first line" + newLine +
-            "second line",
-
-            // strings index: [1]
-            "first line" + newLine +
-            "second line" + newLine +
-            "third line",
-        };
-    }
+        // strings index: [1]
+        "first line" + newLine +
+        "second line" + newLine +
+        "third line",
+    };
 }
 ```
   
