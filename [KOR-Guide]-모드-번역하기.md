@@ -26,6 +26,30 @@
 ![img_03](https://user-images.githubusercontent.com/42625666/159786015-d37079ba-d4bf-4a92-83b6-516c2b9f209a.png)  
   
 `MyFirstTranslateMod`는 `UUID` 값 `e75e01c8-6e42-4d8a-a395-c785040d24a7`(=`고급 발전기+ V2.0`)를 사용하는 모드의 텍스트를 번역합니다.  
+다음 예시와 같이 원본 텍스트에 개행이 존재하는 경우:  
+```txt
+# strings index: [4]
+이 시설은 배관을 요구하지 않으며, 비료를 만듭니다.
+주기적으로 만들어진 비료를 비워야합니다.
+
+
+```
+프로그래밍할 때 다음과 같이 합니다:  
+```csharp
+public override void OnInitialize()
+{
+     string newLine = System.Environment.NewLine;
+     texts_ = new string[]
+     {
+          // strings index [4] 시작:
+          "첫번째 줄" + newLine +
+          "두번째 줄",
+
+          // strings index [5] 시작:
+     };
+}
+```
+  
 `MainLanguage` 속성의 반환 값이 `Unspecified`인 경우 `영어`로 간주합니다.  
   
 `ModLoading`과 같이 `KMod.UserMod2`에서 파생되는 `class`는 각 모드 당 최대 하나만 존재해야합니다.  
