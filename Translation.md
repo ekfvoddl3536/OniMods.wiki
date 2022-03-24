@@ -38,8 +38,7 @@ To translate text containing newline characters, write code like this:
 ```csharp
 public class Example01 : ModLocalization
 {
-    // It doesn't apply because the GUID value doesn't exist
-    public Example01() : base(Guid.Parse("5b14c90d-a27d-4296-9232-78fbff13e48e"))
+    public Example01() : base(Guid.Parse("<some UUID>"))
     {
     }
 
