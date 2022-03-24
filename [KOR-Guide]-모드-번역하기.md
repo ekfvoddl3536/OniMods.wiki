@@ -36,7 +36,7 @@
 ```
 프로그래밍할 때 다음과 같이 합니다:  
 ```csharp
-public override void OnInitialize()
+protected override void OnInitialize()
 {
      string newLine = System.Environment.NewLine;
      texts_ = new string[]
